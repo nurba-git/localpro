@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LocalPro — JTBD Analysis</title>
+<style>
+@page { size: A4; margin: 22mm 19mm 18mm 19mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; color: #1F2937; font-size: 10.2pt; line-height: 1.42; margin: 0; }
+h1 { color: #0F766E; font-size: 30pt; margin: 0; line-height: 1.1; }
+.sub { color: #64748B; font-size: 13pt; margin: 0 0 10px; }
+h2 { color: #0F766E; font-size: 15.5pt; margin: 16px 0 6px; page-break-after: avoid; }
+h3 { font-size: 10.6pt; margin: 9px 0 3px; page-break-after: avoid; }
+p { margin: 0 0 6px; }
+ul { margin: 2px 0 6px; padding-left: 18px; }
+li { margin-bottom: 2px; }
+table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 9.4pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #DCE3EC; padding: 4px 7px; text-align: left; vertical-align: top; }
+thead th { background: #0F766E; color: #fff; }
+tbody tr:nth-child(even) td { background: #F8FAFC; }
+table.kv td:first-child { width: 22%; font-weight: bold; background: #F8FAFC; }
+.note { font-size: 8.8pt; color: #475569; margin-top: -2px; }
+.new { display: inline-block; background: #FEF3C7; color: #1F2937; font-size: 7.5pt; font-weight: bold; padding: 1px 5px; border-radius: 3px; vertical-align: middle; margin-left: 6px; letter-spacing: .3px; }
+.box { border: 1.5px solid #0F766E; background: #F0FDFA; border-radius: 6px; padding: 8px 12px; margin: 4px 0 8px; }
+.personas { display: flex; gap: 0; border: 1px solid #0F766E; page-break-inside: avoid; }
+.persona { flex: 1; padding: 7px 10px; background: #F8FAFC; font-size: 9.4pt; }
+.persona + .persona { border-left: 1px solid #B45309; }
+.persona h4 { margin: 0; font-size: 11pt; color: #0F766E; }
+.persona.spec h4 { color: #B45309; }
+.persona .role { font-weight: bold; margin-bottom: 2px; }
+.persona b.lbl { display: block; margin-top: 4px; }
+.persona ul { margin: 0; }
+.lane { border: 1px solid #CBD5E1; border-radius: 6px; background: #F8FAFC; padding: 7px 10px 9px; margin-bottom: 7px; page-break-inside: avoid; }
+.lane .ttl { font-weight: bold; font-size: 9pt; letter-spacing: .4px; margin-bottom: 5px; }
+.row { display: flex; align-items: center; gap: 0; }
+.row + .row { margin-top: 6px; }
+.n { flex: 1; color: #fff; font-size: 8.2pt; font-weight: bold; text-align: center; border-radius: 4px; padding: 6px 3px; min-height: 34px; display: flex; align-items: center; justify-content: center; line-height: 1.2; }
+.arr { width: 16px; text-align: center; color: #64748B; font-size: 10pt; flex: none; }
+.sp { width: 16px; flex: none; }
+.c-guest { background: #475569; } .c-client { background: #0F766E; } .c-sec { background: #334155; }
+.c-spec { background: #B45309; } .c-admin { background: #1D4ED8; }
+.legend { font-size: 8.4pt; color: #475569; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 3px; }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+.sw { width: 44px; }
+.grid3 { display: flex; flex-wrap: wrap; gap: 14px 4%; justify-content: center; }
+.shot { width: 29%; text-align: left; font-size: 8.4pt; page-break-inside: avoid; }
+.shot img { width: 100%; height: 225px; object-fit: contain; border: 1px solid #DCE3EC; display: block; margin-bottom: 4px; }
+.shot b { font-size: 9.4pt; }
+.shot .d { color: #64748B; }
+.grid2 .shot { width: 30%; } .grid2 { gap: 16px 18%; }
+.pb { page-break-before: always; }
+.avoid { page-break-inside: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #F1F5F9; padding: 0 3px; border-radius: 2px; }
+</style>
+
+<style>
+.story { border-left: 4px solid #0F766E; background: #F8FAFC; padding: 6px 10px; margin: 0 0 7px; page-break-inside: avoid; font-size: 9.6pt; }
+.story.spec { border-color: #B45309; } .story.admin { border-color: #1D4ED8; } .story.guest { border-color: #475569; }
+.story .id { font-weight: bold; font-size: 8.6pt; color: #475569; letter-spacing: .3px; }
+.story .w { font-weight: bold; color: #0F766E; }
+.story.spec .w { color: #B45309; } .story.admin .w { color: #1D4ED8; } .story.guest .w { color: #475569; }
+.story .meta { font-size: 8.6pt; color: #475569; margin-top: 3px; }
+.tag { display: inline-block; font-size: 7.6pt; font-weight: bold; padding: 1px 6px; border-radius: 3px; color: #fff; }
+.t-client { background: #0F766E; } .t-spec { background: #B45309; } .t-admin { background: #1D4ED8; } .t-guest { background: #475569; }
+.forces { display: flex; flex-wrap: wrap; gap: 8px; page-break-inside: avoid; }
+.force { width: calc(50% - 4px); border: 1px solid #DCE3EC; border-radius: 6px; padding: 6px 10px; font-size: 9.3pt; }
+.force h4 { margin: 0 0 2px; font-size: 10pt; }
+.force ul { margin: 0; }
+.f-push { border-top: 4px solid #B91C1C; } .f-pull { border-top: 4px solid #15803D; }
+.f-anx { border-top: 4px solid #B45309; } .f-hab { border-top: 4px solid #475569; }
+.ph { color: #475569; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h1>LocalPro</h1>
+<p class="sub">Stage 2 — Jobs To Be Done analysis</p>
+
+<table class="kv">
+<tr><td>Project</td><td>LocalPro — platform for finding and booking verified local specialists</td></tr>
+<tr><td>Team</td><td>Seifulla Nurali — Researcher &amp; Product Lead (lead for this stage)<br>Sagidulla Nurbakyt — UI Designer &amp; Prototyper (emotional and social jobs, design links)</td></tr>
+<tr><td>Group</td><td>202610:CSS3006-ENG-1</td></tr>
+<tr><td>Version</td><td>v1 — 11 December 2026</td></tr>
+<tr><td>Based on</td><td>Project Brief v2 (problem statement, personas, roles, competitor analysis)</td></tr>
+</table>
+
+<h2>1&nbsp; Purpose and method</h2>
+<p><b>Why JTBD:</b> people don't want “a booking app” — they want a leaking tap fixed tonight by someone they can trust, at a price they know. JTBD describes that <i>progress</i> people are trying to make, independent of any product. We use it to decide which features matter, what each screen must prove to the user, and what we will measure in usability tests.</p>
+<p><b>Method:</b></p>
+<ul>
+<li><b>Desk research</b> (done): competitor review of Profi.ru, YouDo, OLX.kz and TaskRabbit; personas and problem statement from the brief.</li>
+<li><b>Survey</b> (planned, 50+ answers) and <b>6 interviews</b> (planned: 3 clients, 2 specialists, 1 person who has never booked a service online) using the switch interview guide in Appendix A.</li>
+</ul>
+<p>The jobs below are <b>hypotheses</b> from desk research. Section 8 lists how each one will be confirmed; evidence fields are left for the team to fill in from real interviews — we do not invent quotes or numbers.</p>
+
+<h2>2&nbsp; Target users (job performers)</h2>
+<table>
+<thead><tr><th style="width:15%">Role</th><th style="width:30%">Who</th><th>Main job (one sentence)</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-client">Client</span></td><td>City residents, 25–45, on phones. Persona: <b>Aigerim, 29</b></td><td>Get a household or personal problem solved by a reliable specialist, quickly and at a known price.</td></tr>
+<tr><td><span class="tag t-guest">Guest</span></td><td>A future client who is not signed in yet, often arriving from a link or search</td><td>Decide whether LocalPro is worth trusting before giving a phone number.</td></tr>
+<tr><td><span class="tag t-spec">Specialist</span></td><td>Freelance masters, 22–55, mid-range Android, on site all day. Persona: <b>Sergey, 41</b></td><td>Keep a steady flow of nearby, paid jobs without wasting time on calls and haggling.</td></tr>
+<tr><td><span class="tag t-admin">Administrator</span></td><td>1–2 LocalPro staff on a laptop</td><td>Keep the marketplace trustworthy: only real, qualified specialists and honest reviews.</td></tr>
+</tbody></table>
+
+<h2>3&nbsp; Main user problems and needs</h2>
+<table>
+<thead><tr><th style="width:13%">Role</th><th style="width:44%">Problem today</th><th>Underlying need</th></tr></thead>
+<tbody>
+<tr><td>Client</td><td>Asking in chat groups brings many conflicting replies; prices only come after a phone call</td><td>Compare a few good options side by side with prices visible</td></tr>
+<tr><td>Client</td><td>Can't tell real reviews from fake ones; fear of scams and no-shows</td><td>Proof that the person is real, qualified and reliable</td></tr>
+<tr><td>Client</td><td>Arranging a time takes several calls and messages</td><td>Pick a free time in one step and get a confirmation</td></tr>
+<tr><td>Client</td><td>The final bill is often higher than agreed</td><td>Know the total before agreeing, and have a record of it</td></tr>
+<tr><td>Guest</td><td>Sign-up walls on unfamiliar sites; worry about spam calls</td><td>See value before sharing a phone number</td></tr>
+<tr><td>Specialist</td><td>Hours lost on calls with people who never book; haggling</td><td>Requests that already include the job, time and price</td></tr>
+<tr><td>Specialist</td><td>Competing with cheap unverified ads; good work stays invisible</td><td>A visible reputation that sets them apart</td></tr>
+<tr><td>Specialist</td><td>Double bookings and forgotten visits when the schedule lives in their head</td><td>A simple calendar that blocks booked time automatically</td></tr>
+<tr><td>Admin</td><td>Checking documents by email and chat is slow and error-prone</td><td>One queue with all documents and a clear approve / reject step</td></tr>
+<tr><td>Admin</td><td>Fee tracking by hand across many specialists</td><td>A weekly summary of fees owed and paid</td></tr>
+</tbody></table>
+
+<h2>4&nbsp; Functional, emotional and social jobs</h2>
+<p><b>Functional</b> = the practical task. <b>Emotional</b> = how the person wants to feel (or avoid feeling). <b>Social</b> = how they want to be seen by others.</p>
+<table>
+<thead><tr><th style="width:12%">Role</th><th style="width:31%">Functional jobs</th><th style="width:29%">Emotional jobs</th><th>Social jobs</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-client">Client</span></td>
+<td><ul style="margin:0"><li>Find a specialist for a specific problem nearby</li><li>Compare price, rating and availability</li><li>Book a time that fits their day</li><li>Explain the problem before the visit</li><li>Pay a fair, agreed price</li></ul></td>
+<td><ul style="margin:0"><li>Feel safe letting a stranger into the home</li><li>Feel in control — no surprises on price or time</li><li>Feel relief that the problem is handled</li></ul></td>
+<td><ul style="margin:0"><li>Be seen by family / landlord as someone who handles things quickly</li><li>Recommend a good specialist to friends with confidence</li></ul></td></tr>
+<tr><td><span class="tag t-guest">Guest</span></td>
+<td><ul style="margin:0"><li>Check prices and specialists without signing up</li><li>Understand how booking works</li></ul></td>
+<td><ul style="margin:0"><li>Not feel pushed or trapped by a sign-up wall</li><li>Feel the site is legitimate</li></ul></td>
+<td><ul style="margin:0"><li>Not look naive for trusting an unknown website</li></ul></td></tr>
+<tr><td><span class="tag t-spec">Specialist</span></td>
+<td><ul style="margin:0"><li>Receive nearby job requests with details</li><li>Accept or decline fast, one-handed</li><li>Keep the schedule free of clashes</li><li>Set and show service prices</li><li>Record the final price after the job</li></ul></td>
+<td><ul style="margin:0"><li>Feel respected — no haggling over fair prices</li><li>Feel secure about steady income</li><li>Feel proud of their work</li></ul></td>
+<td><ul style="margin:0"><li>Be seen as a verified professional, not a random ad</li><li>Build a reputation that brings repeat clients and referrals</li></ul></td></tr>
+<tr><td><span class="tag t-admin">Admin</span></td>
+<td><ul style="margin:0"><li>Verify documents and approve specialists</li><li>Handle reported reviews</li><li>Track and settle weekly fees</li></ul></td>
+<td><ul style="margin:0"><li>Feel confident decisions are correct and recorded</li><li>Not feel overwhelmed by a growing queue</li></ul></td>
+<td><ul style="margin:0"><li>Be seen by users as fair and responsive</li><li>Protect the LocalPro brand</li></ul></td></tr>
+</tbody></table>
+
+<h2>5&nbsp; Job stories</h2>
+<p>Format: <b>When</b> [situation], <b>I want to</b> [motivation or action], <b>so I can</b> [expected outcome]. Each story is linked to the features (FR numbers from the brief) and to what the design must do.</p>
+
+<div class="story"><div class="id">JS-01 · <span class="tag t-client">Client</span> · core job</div>
+<span class="w">When</span> something breaks at home and I need help today,
+<span class="w">I want to</span> see a short list of verified specialists near me with prices and free times,
+<span class="w">so I can</span> choose one in under a minute without asking in chat groups.
+<div class="meta">Features: category tiles, filters, result cards (FR-03, FR-04) · Design: price, rating and “Verified” on every card; “Available today” filter one tap from Home.</div></div>
+
+<div class="story"><div class="id">JS-02 · <span class="tag t-client">Client</span> · trust</div>
+<span class="w">When</span> I'm about to let a stranger into my flat,
+<span class="w">I want to</span> see proof that they are verified and what other clients said about them,
+<span class="w">so I can</span> feel safe and avoid scams or no-shows.
+<div class="meta">Features: profile, verification badge, reviews (FR-04, FR-08, FR-09) · Design: badge explains what was checked; reviews only from completed bookings.</div></div>
+
+<div class="story"><div class="id">JS-03 · <span class="tag t-client">Client</span> · booking</div>
+<span class="w">When</span> I have found the right specialist,
+<span class="w">I want to</span> pick a free time slot and see the total price before I confirm,
+<span class="w">so I can</span> fit the visit into my day with no surprises on the bill.
+<div class="meta">Features: slot picker, booking summary (FR-05) · Design: only free slots shown; “Confirm” disabled until a slot is chosen; total always visible.</div></div>
+
+<div class="story"><div class="id">JS-04 · <span class="tag t-client">Client</span> · clarify</div>
+<span class="w">When</span> my problem is hard to describe in a form,
+<span class="w">I want to</span> message the specialist (and later send a photo),
+<span class="w">so I can</span> make sure they bring the right tools and the price won't change.
+<div class="meta">Features: chat per booking (FR-07), photo of the problem (Could) · Design: chat opens from the booking card.</div></div>
+
+<div class="story"><div class="id">JS-05 · <span class="tag t-client">Client</span> · repeat</div>
+<span class="w">When</span> I need the same kind of service again a few months later,
+<span class="w">I want to</span> rebook a specialist I already trust in a couple of taps,
+<span class="w">so I can</span> skip the search entirely.
+<div class="meta">Features: favorites, “Book again” in My bookings · Design: supports the 30% repeat-booking metric.</div></div>
+
+<div class="story guest"><div class="id">JS-06 · <span class="tag t-guest">Guest</span> · first visit</div>
+<span class="w">When</span> I open LocalPro for the first time from a friend's link,
+<span class="w">I want to</span> browse specialists and prices before I share my phone number,
+<span class="w">so I can</span> decide whether the site is worth trusting.
+<div class="meta">Features: guest browsing, sign-in only at “Book” (FR-01, FR-02) · Design: after sign-in the guest returns to the same booking step. Prototype variable: <code>isLoggedIn</code>.</div></div>
+
+<div class="story spec"><div class="id">JS-07 · <span class="tag t-spec">Specialist</span> · requests</div>
+<span class="w">When</span> I'm on a job and a new request arrives,
+<span class="w">I want to</span> see the task, address area, time and price at a glance and accept with one tap,
+<span class="w">so I can</span> secure the job without stopping work or calling the client.
+<div class="meta">Features: requests list, notifications (FR-10) · Design: large one-handed buttons ≥ 44 px; key details above the fold.</div></div>
+
+<div class="story spec"><div class="id">JS-08 · <span class="tag t-spec">Specialist</span> · schedule</div>
+<span class="w">When</span> I accept a booking,
+<span class="w">I want to</span> have that time blocked in my calendar automatically,
+<span class="w">so I can</span> avoid double bookings and keep my word to clients.
+<div class="meta">Features: specialist calendar (FR-11) · Design: accepted, pending and blocked times in different styles.</div></div>
+
+<div class="story spec"><div class="id">JS-09 · <span class="tag t-spec">Specialist</span> · reputation</div>
+<span class="w">When</span> I'm competing with cheap unverified ads,
+<span class="w">I want to</span> show my verification, experience and real reviews on my profile,
+<span class="w">so I can</span> win clients on quality instead of the lowest price.
+<div class="meta">Features: onboarding with documents, profile, reviews (FR-08, FR-09) · Design: onboarding progress shows what is left before going live.</div></div>
+
+<div class="story spec"><div class="id">JS-10 · <span class="tag t-spec">Specialist</span> · after the job</div>
+<span class="w">When</span> I finish a job,
+<span class="w">I want to</span> confirm the final price in the app,
+<span class="w">so I can</span> close the booking and know exactly what fee I owe this week.
+<div class="meta">Features: confirm final price, balance + fees (FR-12) · Design: fee shown as a clear line, not hidden.</div></div>
+
+<div class="story admin"><div class="id">JS-11 · <span class="tag t-admin">Admin</span> · verification</div>
+<span class="w">When</span> a new specialist submits documents,
+<span class="w">I want to</span> see their ID and certificates next to their profile in one queue,
+<span class="w">so I can</span> approve or reject within 24 hours and explain why.
+<div class="meta">Features: verification queue (FR-13) · Design: reject requires a reason that is sent to the specialist.</div></div>
+
+<div class="story admin"><div class="id">JS-12 · <span class="tag t-admin">Admin</span> · fees</div>
+<span class="w">When</span> the week ends,
+<span class="w">I want to</span> see each specialist's completed bookings and fees in one table,
+<span class="w">so I can</span> settle fees quickly and spot disputes.
+<div class="meta">Features: weekly fee report (FR-15).</div></div>
+
+<h2>6&nbsp; Forces of progress — client switching from chat groups to LocalPro</h2>
+<p>A person switches only when <b>push + pull</b> are stronger than <b>anxiety + habit</b>. Our design has to increase the first two and reduce the last two.</p>
+<div class="forces">
+<div class="force f-push"><h4>Push (problems with today's way)</h4><ul><li>Too many conflicting replies in chat groups</li><li>Hidden prices, haggling</li><li>Past no-show or bad experience</li></ul></div>
+<div class="force f-pull"><h4>Pull (attraction of LocalPro)</h4><ul><li>Price, rating and verification on one screen</li><li>Book a slot in under 3 minutes</li><li>Kazakh / Russian interface, prices in ₸</li></ul></div>
+<div class="force f-anx"><h4>Anxiety (fears about the new way)</h4><ul><li>“Is this site real? Will they spam my phone?”</li><li>“Will the price change on site?”</li><li>“What if the specialist doesn't come?”</li></ul><b>Design answer:</b> guest browsing, verification explained, total price before confirm, cancel / reschedule, reminders.</div>
+<div class="force f-hab"><h4>Habit (comfort of the old way)</h4><ul><li>Already in neighborhood chat groups</li><li>“I'll just call the guy my friend used”</li></ul><b>Design answer:</b> share a specialist link with friends, favorites and “Book again”.</div>
+</div>
+
+<h2>7&nbsp; Desired outcomes and how we measure them</h2>
+<table class="avoid">
+<thead><tr><th style="width:30%">Job</th><th style="width:40%">Desired outcome (user's words)</th><th>Measure (usability test / analytics)</th></tr></thead>
+<tbody>
+<tr><td>JS-01 Find a specialist</td><td>“Minimize the time to get a shortlist I trust”</td><td>Shortlist of 3 in ≤ 1 min</td></tr>
+<tr><td>JS-03 Book a slot</td><td>“Minimize the chance of a surprise price or time”</td><td>Search → request ≤ 3 min; task success ≥ 90%</td></tr>
+<tr><td>JS-02 Trust</td><td>“Minimize the risk of a scam or no-show”</td><td>Trust rating ≥ 4 / 5 in post-test question</td></tr>
+<tr><td>JS-05 Repeat</td><td>“Minimize effort to rebook someone I liked”</td><td>≥ 30% book again within 90 days</td></tr>
+<tr><td>JS-07 Accept requests</td><td>“Minimize time away from the job I'm doing”</td><td>Accept a request in ≤ 3 taps, one-handed</td></tr>
+<tr><td>JS-11 Verify</td><td>“Minimize time each new specialist waits”</td><td>Decision ≤ 24 h</td></tr>
+<tr><td>Overall</td><td>—</td><td>SUS ≥ 75</td></tr>
+</tbody></table>
+
+<h2>8&nbsp; From jobs to design</h2>
+<table>
+<thead><tr><th style="width:12%">Job story</th><th style="width:28%">Screen(s)</th><th style="width:32%">Key component</th><th>Prototype variable</th></tr></thead>
+<tbody>
+<tr><td>JS-01</td><td>Home, Search + filters</td><td>Category tile, filter sheet, specialist card</td><td><code>selectedCategory</code>, <code>maxPrice</code>, <code>minRating</code></td></tr>
+<tr><td>JS-02</td><td>Specialist profile</td><td>Verified badge, review list</td><td>—</td></tr>
+<tr><td>JS-03</td><td>Booking: slot → confirm</td><td>Slot picker, price summary</td><td><code>selectedSlot</code>, <code>totalPrice</code></td></tr>
+<tr><td>JS-04</td><td>Chat</td><td>Message bubble, input</td><td>—</td></tr>
+<tr><td>JS-05</td><td>My bookings, Favorites</td><td>Booking card, heart icon</td><td><code>favoritesCount</code>, <code>showCancelModal</code></td></tr>
+<tr><td>JS-06</td><td>Profile → Sign in</td><td>Phone input, code input</td><td><code>isLoggedIn</code></td></tr>
+<tr><td>JS-07–10</td><td>Requests, Calendar, Balance</td><td>Request card, calendar day, fee row</td><td><code>userRole</code></td></tr>
+<tr><td>JS-11–12</td><td>Admin: queue, fees</td><td>Document viewer, data table</td><td>—</td></tr>
+</tbody></table>
+<p class="note">These links feed Stage 3 (one User Flow per role), Stage 4 (component list) and Stage 6 (Variables).</p>
+
+<h3>Validation plan</h3>
+<table class="avoid">
+<thead><tr><th style="width:42%">Hypothesis</th><th style="width:30%">How we check it</th><th>Evidence (fill in)</th></tr></thead>
+<tbody>
+<tr><td>Clients mainly look for specialists in chat groups and Instagram</td><td>Survey Q: “Where did you look the last time?”</td><td class="ph">__% of __ respondents</td></tr>
+<tr><td>Hidden price is the top frustration</td><td>Survey ranking + interviews</td><td class="ph">rank: __ · quote from I-__</td></tr>
+<tr><td>Fear of scams / no-shows blocks booking online</td><td>Interviews (anxiety questions)</td><td class="ph">quote from I-__</td></tr>
+<tr><td>Specialists lose a lot of time on calls that don't lead to jobs</td><td>Specialist interviews</td><td class="ph">hours per week: __</td></tr>
+<tr><td>Guests won't give a phone number before seeing value</td><td>Usability test 1</td><td class="ph">__ of __ participants</td></tr>
+</tbody></table>
+
+<h2>Appendix A — Switch interview guide (client)</h2>
+<p>Ask about the <b>last real time</b> they needed a specialist — not about opinions in general. 20–30 minutes.</p>
+<ol>
+<li><b>First thought:</b> When did you realize you needed someone? What was happening?</li>
+<li><b>Passive looking:</b> What did you do first? Who did you ask?</li>
+<li><b>Active looking:</b> Which places did you check? What made you drop an option?</li>
+<li><b>Deciding:</b> Why did you choose that person? What almost stopped you?</li>
+<li><b>Price:</b> When did you learn the price? Did it change?</li>
+<li><b>Visit:</b> How did the visit go? How did you feel during it?</li>
+<li><b>After:</b> Would you call them again? Did you tell anyone?</li>
+<li><b>Emotional / social:</b> What were you most worried about? What would your family say if it went wrong?</li>
+</ol>
+<p><b>Specialist version:</b> walk through the last week — where jobs came from, how much time went on calls, how they plan the schedule, how they get new clients, what they think of online platforms.</p>
+
+</body>
+</html>

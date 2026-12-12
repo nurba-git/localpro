@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LocalPro — Project Brief</title>
+<style>
+@page { size: A4; margin: 22mm 19mm 18mm 19mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; color: #1F2937; font-size: 10.2pt; line-height: 1.42; margin: 0; }
+h1 { color: #0F766E; font-size: 30pt; margin: 0; line-height: 1.1; }
+.sub { color: #64748B; font-size: 13pt; margin: 0 0 10px; }
+h2 { color: #0F766E; font-size: 15.5pt; margin: 16px 0 6px; page-break-after: avoid; }
+h3 { font-size: 10.6pt; margin: 9px 0 3px; page-break-after: avoid; }
+p { margin: 0 0 6px; }
+ul { margin: 2px 0 6px; padding-left: 18px; }
+li { margin-bottom: 2px; }
+table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 9.4pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #DCE3EC; padding: 4px 7px; text-align: left; vertical-align: top; }
+thead th { background: #0F766E; color: #fff; }
+tbody tr:nth-child(even) td { background: #F8FAFC; }
+table.kv td:first-child { width: 22%; font-weight: bold; background: #F8FAFC; }
+.note { font-size: 8.8pt; color: #475569; margin-top: -2px; }
+.new { display: inline-block; background: #FEF3C7; color: #1F2937; font-size: 7.5pt; font-weight: bold; padding: 1px 5px; border-radius: 3px; vertical-align: middle; margin-left: 6px; letter-spacing: .3px; }
+.box { border: 1.5px solid #0F766E; background: #F0FDFA; border-radius: 6px; padding: 8px 12px; margin: 4px 0 8px; }
+.personas { display: flex; gap: 0; border: 1px solid #0F766E; page-break-inside: avoid; }
+.persona { flex: 1; padding: 7px 10px; background: #F8FAFC; font-size: 9.4pt; }
+.persona + .persona { border-left: 1px solid #B45309; }
+.persona h4 { margin: 0; font-size: 11pt; color: #0F766E; }
+.persona.spec h4 { color: #B45309; }
+.persona .role { font-weight: bold; margin-bottom: 2px; }
+.persona b.lbl { display: block; margin-top: 4px; }
+.persona ul { margin: 0; }
+.lane { border: 1px solid #CBD5E1; border-radius: 6px; background: #F8FAFC; padding: 7px 10px 9px; margin-bottom: 7px; page-break-inside: avoid; }
+.lane .ttl { font-weight: bold; font-size: 9pt; letter-spacing: .4px; margin-bottom: 5px; }
+.row { display: flex; align-items: center; gap: 0; }
+.row + .row { margin-top: 6px; }
+.n { flex: 1; color: #fff; font-size: 8.2pt; font-weight: bold; text-align: center; border-radius: 4px; padding: 6px 3px; min-height: 34px; display: flex; align-items: center; justify-content: center; line-height: 1.2; }
+.arr { width: 16px; text-align: center; color: #64748B; font-size: 10pt; flex: none; }
+.sp { width: 16px; flex: none; }
+.c-guest { background: #475569; } .c-client { background: #0F766E; } .c-sec { background: #334155; }
+.c-spec { background: #B45309; } .c-admin { background: #1D4ED8; }
+.legend { font-size: 8.4pt; color: #475569; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 3px; }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+.sw { width: 44px; }
+.grid3 { display: flex; flex-wrap: wrap; gap: 14px 4%; justify-content: center; }
+.shot { width: 29%; text-align: left; font-size: 8.4pt; page-break-inside: avoid; }
+.shot img { width: 100%; height: 225px; object-fit: contain; border: 1px solid #DCE3EC; display: block; margin-bottom: 4px; }
+.shot b { font-size: 9.4pt; }
+.shot .d { color: #64748B; }
+.grid2 .shot { width: 30%; } .grid2 { gap: 16px 18%; }
+.pb { page-break-before: always; }
+.avoid { page-break-inside: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #F1F5F9; padding: 0 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<h1>LocalPro</h1>
+<p class="sub">Find and book verified local specialists</p>
+
+<h2>1&nbsp; Title information</h2>
+<table class="kv">
+<tr><td>Project</td><td>LocalPro</td></tr>
+<tr><td>Topic</td><td>Platform for finding and booking local professionals</td></tr>
+<tr><td>Team</td><td>Seifulla Nurali — Researcher &amp; Product Lead<br>Sagidulla Nurbakyt — UI Designer &amp; Prototyper</td></tr>
+<tr><td>Group</td><td>202610:CSS3006-ENG-1</td></tr>
+<tr><td>Version</td><td>v2 — revised 11 December 2026 (first version: 8 November 2026)</td></tr>
+</table>
+
+<h2>2&nbsp; Project description</h2>
+<p>LocalPro is a mobile-first website (also installable as a PWA) where people find and book verified local specialists: plumbers, electricians, cleaners, beauty masters and tutors. LocalPro shows price, rating and verification on every profile and offers filters, booking by time slot and chat. The first version covers 8 service categories in one pilot city.</p>
+
+<h2>3&nbsp; Problem statement <span class="new">NEW</span></h2>
+<div class="box">
+<p><b>Clients</b> in our city who need a home or personal service today search in chat groups, Instagram and classified ads. Prices are hidden until a phone call, reviews can't be trusted, and nobody checks who the specialist is. Finding one plumber can take hours of messages and calls, and people still fear scams and no-shows.</p>
+<p style="margin:0"><b>Specialists</b> lose working time on calls and haggling, compete with cheap unverified ads, and have no simple place to show their reputation or manage their schedule.</p>
+</div>
+<p><b>Why current options fail:</b> chat groups and OLX.kz have reach but no verification or booking; Profi.ru and YouDo are built around long forms or price auctions; TaskRabbit has a good booking flow but does not work locally and has no Kazakh or Russian.</p>
+<p><b>How we will know it is solved:</b> a client can find a verified specialist and send a booking request with a known price in under 3 minutes, without a phone call (see the metrics in section 4).</p>
+
+<h2>4&nbsp; Purpose and objectives</h2>
+<p><b>Purpose:</b> make booking a local specialist as fast and trustworthy as ordering a taxi — price, reputation and availability visible before the client commits.</p>
+<h3>Business goals</h3>
+<ul>
+<li>10% fee on each completed booking. In version 1 the client pays the specialist directly (cash or transfer). After the visit the specialist confirms the final price in the app, and the 10% fee is added to the specialist's balance and settled weekly by the administrator. Online payment (Could) will later collect the fee automatically.</li>
+<li>300 verified specialists in 3 months.</li>
+<li>1,500 completed bookings in 3 months.</li>
+</ul>
+<h3>User goals</h3>
+<ul>
+<li>Client: pick a specialist in under 1 minute and book in under 3 minutes; see the price before confirming.</li>
+<li>Specialist: get nearby requests and manage the calendar without phone calls.</li>
+<li>Administrator: check a new specialist's documents within 24 hours and keep reviews honest.</li>
+</ul>
+<table class="avoid">
+<thead><tr><th style="width:62%">Success metric</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Time from search to booking request</td><td>≤ 3 min (median, usability test)</td></tr>
+<tr><td>Task success rate (find + book)</td><td>≥ 90%</td></tr>
+<tr><td>SUS usability score</td><td>≥ 75 (above-average usability)</td></tr>
+<tr><td>Clients who book again within 90 days</td><td>≥ 30%</td></tr>
+<tr><td>Specialist verification time (submitted → decision)</td><td>≤ 24 hours</td></tr>
+</tbody></table>
+
+<h2>5&nbsp; Target audience</h2>
+<p><b>Clients:</b> city residents, 25–45, mostly on phones (360–430 px). <b>Specialists:</b> freelance masters, 22–55, mid-range Android, working on site all day. <b>Administrators:</b> 1–2 LocalPro staff working on a laptop.</p>
+<div class="personas">
+<div class="persona">
+<h4>Aigerim, 29</h4><div class="role">Client</div>
+Marketing manager, rents a flat, speaks Kazakh and Russian, uses iPhone.
+<b class="lbl">Goals</b><ul><li>Find a verified plumber in 3 minutes</li><li>Know the price in advance</li></ul>
+<b class="lbl">Pain points</b><ul><li>Many conflicting replies in chat groups</li><li>Fear of scams and no-shows</li></ul>
+</div>
+<div class="persona spec">
+<h4>Sergey, 41</h4><div class="role">Specialist (electrician)</div>
+12 years of experience, Android phone, works one-handed on site.
+<b class="lbl">Goals</b><ul><li>15–20 jobs per month nearby</li><li>Visible reputation and reviews</li></ul>
+<b class="lbl">Pain points</b><ul><li>Time lost on calls and haggling</li><li>Cheap unverified ads</li></ul>
+</div>
+</div>
+
+<h2>6&nbsp; Main user roles <span class="new">NEW</span></h2>
+<p>LocalPro has four roles. Each one gets its own User Flow in Stage 3.</p>
+<table>
+<thead><tr><th style="width:14%">Role</th><th style="width:22%">Who</th><th>What they can do</th><th style="width:24%">Main scenario</th></tr></thead>
+<tbody>
+<tr><td><b>Guest</b></td><td>Anyone who opens the site without signing in</td><td>Browse the 8 categories, search and filter, open specialist profiles, read reviews, switch language. Must sign in to book, chat or save favorites.</td><td>Find a specialist → tap “Book” → sign in with phone</td></tr>
+<tr><td><b>Client</b></td><td>Signed-in resident (phone number + one-time code)</td><td>Everything a guest can, plus book a time slot, chat, cancel or reschedule, leave a review, save favorites, get notifications.</td><td>Search → profile → choose slot → confirm booking (≤ 3 min)</td></tr>
+<tr><td><b>Specialist</b></td><td>Verified freelance master</td><td>Complete onboarding and upload documents, set services and prices, manage the calendar, accept or decline requests, chat, confirm the final price, see balance and fees.</td><td>New request → check calendar → accept → confirm price after the visit</td></tr>
+<tr><td><b>Administrator</b></td><td>LocalPro staff (desktop web)</td><td>Review verification documents and approve or reject, moderate reported reviews, block accounts, see bookings, settle the weekly 10% fees.</td><td>Open verification queue → check documents → approve / reject with reason</td></tr>
+</tbody></table>
+
+<h2>7&nbsp; Competitor analysis</h2>
+<table class="avoid">
+<thead><tr><th style="width:14%">Product</th><th style="width:24%">UX strength</th><th style="width:24%">UX weakness</th><th>Adopt / avoid</th></tr></thead>
+<tbody>
+<tr><td>Profi.ru</td><td>Many categories, reviews</td><td>Long forms, many calls</td><td><b>Adopt:</b> short questionnaire. <b>Avoid:</b> offer flood</td></tr>
+<tr><td>YouDo</td><td>Fast task posting, safe deal</td><td>Auction pricing, dense UI</td><td><b>Adopt:</b> safety message. <b>Avoid:</b> auctions</td></tr>
+<tr><td>OLX.kz</td><td>Huge reach, familiar</td><td>No verification or booking</td><td><b>Adopt:</b> local listings feel. <b>Avoid:</b> free-text ads</td></tr>
+<tr><td>TaskRabbit</td><td>Choose by time slot, price shown</td><td>Not local, no KK/RU</td><td><b>Adopt:</b> slot picker</td></tr>
+</tbody></table>
+<p class="note">Screenshots of each product, dated 8 November 2026, are in Appendix A.</p>
+
+<h2>8&nbsp; Key features and functional requirements</h2>
+<table class="avoid">
+<thead><tr><th style="width:13%">Priority</th><th>Features</th></tr></thead>
+<tbody>
+<tr><td><b>Must</b></td><td>Phone sign-up with one-time code; guest browsing; catalog and search; filters (service, price, rating, distance); specialist profile; booking with time slot; chat; reviews; specialist onboarding with document upload; admin verification queue</td></tr>
+<tr><td><b>Should</b></td><td>Map view; favorites; notifications; specialist calendar; review moderation; weekly fee report for admin</td></tr>
+<tr><td><b>Could</b></td><td>Online payment (also automates the 10% fee); photo of the problem; referral bonuses</td></tr>
+<tr><td><b>Won't (v1)</b></td><td>AI features; native apps; video calls; many cities</td></tr>
+</tbody></table>
+
+<h3>Functional requirements by role</h3>
+<table>
+<thead><tr><th style="width:9%">ID</th><th style="width:14%">Role</th><th>The system shall…</th><th style="width:10%">Priority</th></tr></thead>
+<tbody>
+<tr><td>FR-01</td><td>Guest</td><td>show the 8 categories, search results and specialist profiles without sign-in</td><td>Must</td></tr>
+<tr><td>FR-02</td><td>Guest</td><td>ask for phone sign-in when a guest tries to book, chat or save, and return them to the same step afterwards</td><td>Must</td></tr>
+<tr><td>FR-03</td><td>Client</td><td>filter results by service, price range, rating and distance, and show the number of results</td><td>Must</td></tr>
+<tr><td>FR-04</td><td>Client</td><td>show price, rating, review count and verification badge on every card and profile</td><td>Must</td></tr>
+<tr><td>FR-05</td><td>Client</td><td>show only free time slots and the total price before the client confirms a booking</td><td>Must</td></tr>
+<tr><td>FR-06</td><td>Client</td><td>let the client cancel or reschedule a booking up to 2 hours before the visit</td><td>Must</td></tr>
+<tr><td>FR-07</td><td>Client / Specialist</td><td>provide a chat for each booking, available after the request is sent</td><td>Must</td></tr>
+<tr><td>FR-08</td><td>Client</td><td>allow one review (1–5 stars + text) per completed booking</td><td>Must</td></tr>
+<tr><td>FR-09</td><td>Specialist</td><td>collect ID and certificate photos during onboarding and hide the profile until it is approved</td><td>Must</td></tr>
+<tr><td>FR-10</td><td>Specialist</td><td>notify the specialist of a new request and let them accept or decline it within 2 hours</td><td>Must</td></tr>
+<tr><td>FR-11</td><td>Specialist</td><td>block a time slot as soon as a booking is accepted, so it cannot be booked twice</td><td>Should</td></tr>
+<tr><td>FR-12</td><td>Specialist</td><td>let the specialist confirm the final price after the visit and add the 10% fee to their balance</td><td>Must</td></tr>
+<tr><td>FR-13</td><td>Admin</td><td>list pending verifications and let the admin approve or reject with a reason that is sent to the specialist</td><td>Must</td></tr>
+<tr><td>FR-14</td><td>Admin</td><td>let the admin hide reported reviews and block accounts</td><td>Should</td></tr>
+<tr><td>FR-15</td><td>Admin</td><td>produce a weekly report of fees per specialist and mark them as settled</td><td>Should</td></tr>
+</tbody></table>
+
+<h3>Core user stories</h3>
+<ul>
+<li>As a client, I want to filter by service, price and rating, so I can shortlist 3 specialists in under a minute.</li>
+<li>As a client, I want to see price, reviews and verification on one screen, so I can trust the specialist.</li>
+<li>As a client, I want to choose a time slot and see the total price, so there are no surprises.</li>
+<li>As a client, I want to chat with the specialist, so I can clarify details before the visit.</li>
+<li>As a specialist, I want to accept requests and block time in a calendar, so I avoid double bookings.</li>
+<li>As an administrator, I want to check a specialist's documents in one place, so only verified people appear in search.</li>
+</ul>
+
+<h2>9&nbsp; Non-functional requirements <span class="new">NEW</span></h2>
+<table>
+<thead><tr><th style="width:18%">Area</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td><b>Platform</b></td><td>Responsive web + PWA (installable, works in Chrome, Safari, Samsung Internet — last 2 versions); no native apps</td></tr>
+<tr><td><b>Screens</b></td><td>360 px (mobile), 768 px (tablet), 1280 px (desktop); admin panel designed for 1280 px</td></tr>
+<tr><td><b>Performance</b></td><td>Largest Contentful Paint ≤ 2.5 s and interaction delay ≤ 200 ms on a mid-range Android over 4G; search results appear in ≤ 1 s</td></tr>
+<tr><td><b>Accessibility</b></td><td>WCAG 2.2 AA: text contrast ≥ 4.5:1, touch targets ≥ 44 px, visible focus, keyboard use, labels on all fields, errors described in text (not only by color)</td></tr>
+<tr><td><b>Languages</b></td><td>Қазақша, Русский, English; Russian by default; language can be changed on any screen; prices in ₸</td></tr>
+<tr><td><b>Security</b></td><td>HTTPS only; sign-in by one-time SMS code (5 attempts, then 15-minute lock); role-based access — only admins see verification documents</td></tr>
+<tr><td><b>Privacy</b></td><td>Client phone number hidden from the specialist until a booking is accepted; ID documents deleted 30 days after a decision; personal data handled under Kazakhstan's personal data law</td></tr>
+<tr><td><b>Reliability</b></td><td>99% monthly availability; a booking is never shown as confirmed until the server has saved it</td></tr>
+<tr><td><b>Usability</b></td><td>One main action per screen; any core task in ≤ 5 taps from Home; SUS ≥ 75</td></tr>
+</tbody></table>
+
+<h2>10&nbsp; Scope and limitations <span class="new">NEW</span></h2>
+<table class="avoid">
+<thead><tr><th style="width:50%">In scope (version 1)</th><th>Out of scope / limitations</th></tr></thead>
+<tbody><tr>
+<td><ul style="margin:0">
+<li>One pilot city, 8 service categories</li>
+<li>Guest, Client, Specialist and Admin roles</li>
+<li>Search, filters, profiles, slot booking, chat, reviews</li>
+<li>Specialist onboarding and manual verification</li>
+<li>Weekly manual fee settlement</li>
+<li>KK / RU / EN interface</li>
+</ul></td>
+<td><ul style="margin:0">
+<li>No online payment — client pays the specialist directly; the 10% fee is settled by hand</li>
+<li>No native iOS / Android apps, AI features or video calls</li>
+<li>No other cities</li>
+<li>Verification is manual, so new specialists wait up to 24 h</li>
+<li>Course project: the coded version covers the main client booking path with sample data, not a real back end</li>
+</ul></td>
+</tr></tbody></table>
+
+<h2>11&nbsp; Product structure</h2>
+<p>Updated sitemap with all four roles. The top row of the client lane is the main path that will be tested first and built in code.</p>
+
+<div class="lane">
+<div class="ttl" style="color:#475569">GUEST</div>
+<div class="row">
+<div class="n c-guest">Landing / Home</div><div class="arr">▶</div>
+<div class="n c-guest">Search + filters</div><div class="arr">▶</div>
+<div class="n c-guest">Specialist profile</div><div class="arr">▶</div>
+<div class="n c-guest">Tap “Book”</div><div class="arr">▶</div>
+<div class="n c-client">Sign in (phone + code) → continues as Client</div>
+</div>
+</div>
+
+<div class="lane">
+<div class="ttl" style="color:#0F766E">CLIENT <span style="font-weight:normal;color:#475569">— main path: search → booking in ≤ 3 min</span></div>
+<div class="row">
+<div class="n c-client">1. Sign in (phone)</div><div class="arr">▶</div>
+<div class="n c-client">2. Home (8 categories)</div><div class="arr">▶</div>
+<div class="n c-client">3. Search + filters</div><div class="arr">▶</div>
+<div class="n c-client">4. Specialist profile</div><div class="arr">▶</div>
+<div class="n c-client">5. Booking slot → confirm</div>
+</div>
+<div class="row">
+<div class="n c-sec">My bookings</div><div class="sp"></div>
+<div class="n c-sec">Chat</div><div class="sp"></div>
+<div class="n c-sec">Reviews</div><div class="sp"></div>
+<div class="n c-sec">Favorites</div><div class="sp"></div>
+<div class="n c-sec">Notifications · Profile + language</div>
+</div>
+</div>
+
+<div class="lane">
+<div class="ttl" style="color:#B45309">SPECIALIST</div>
+<div class="row">
+<div class="n c-spec">1. Onboarding (documents)</div><div class="arr">▶</div>
+<div class="n c-spec">2. Requests</div><div class="arr">▶</div>
+<div class="n c-spec">3. Calendar</div><div class="arr">▶</div>
+<div class="n c-spec">4. Services + prices</div><div class="arr">▶</div>
+<div class="n c-spec">5. Profile + reviews</div>
+</div>
+<div class="row">
+<div class="n c-sec">Waiting for verification</div><div class="sp"></div>
+<div class="n c-sec">Chat</div><div class="sp"></div>
+<div class="n c-sec">Confirm final price</div><div class="sp"></div>
+<div class="n c-sec">Balance + fees</div><div class="sp"></div>
+<div class="n c-sec">Notifications</div>
+</div>
+</div>
+
+<div class="lane">
+<div class="ttl" style="color:#1D4ED8">ADMINISTRATOR <span style="font-weight:normal;color:#475569">— desktop</span></div>
+<div class="row">
+<div class="n c-admin">1. Admin sign-in</div><div class="arr">▶</div>
+<div class="n c-admin">2. Dashboard</div><div class="arr">▶</div>
+<div class="n c-admin">3. Verification queue</div><div class="arr">▶</div>
+<div class="n c-admin">4. Check documents → approve / reject</div><div class="arr">▶</div>
+<div class="n c-admin">5. Reviews · Users · Weekly fees</div>
+</div>
+</div>
+<div class="legend">
+<span style="--c:#0F766E">Main client flow</span>
+<span style="--c:#475569">Guest</span>
+<span style="--c:#334155">Secondary screens</span>
+<span style="--c:#B45309">Specialist</span>
+<span style="--c:#1D4ED8">Administrator</span>
+</div>
+<p class="note" style="margin-top:4px">Secondary screens are reachable from the main navigation. Chat connects client and specialist. An admin decision on verification sends a notification to the specialist.</p>
+
+<h2>12&nbsp; Visual direction</h2>
+<p><b>Tone:</b> trustworthy, friendly, clear, efficient. Plain language, real photos, rounded cards, one main action per screen.</p>
+<h3>Moodboard (6 references)</h3>
+<div class="grid3">
+<div class="shot"><img src="imgs/p4_0.png"><b>Airbnb</b><br>Trust signals, photo-led cards<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p4_2.png"><b>Kaspi.kz</b><br>Local familiarity, clear price in ₸<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p4_3.png"><b>Wolt</b><br>Friendly tone, order status<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p4_5.png"><b>Booksy</b><br>Time slot picker<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p4_4.png"><b>TaskRabbit</b><br>Availability and price on card<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p4_1.png"><b>Material Design 3</b><br>Accessible components<br><span class="d">Screenshot: 8 November 2026</span></div>
+</div>
+
+<h3>Color palette (contrast calculated per WCAG)</h3>
+<table class="avoid">
+<thead><tr><th class="sw">Color</th><th>Name</th><th>Group</th><th>Role</th><th>HEX</th><th>Contrast pair</th><th>Ratio</th></tr></thead>
+<tbody>
+<tr><td style="background:#0F766E"></td><td>Teal</td><td>Primary</td><td>Main buttons, links</td><td>#0F766E</td><td>White text on teal</td><td>5.5:1 ✓</td></tr>
+<tr><td style="background:#F0FDFA"></td><td>Teal tint</td><td>Primary</td><td>Selected chip, active tab</td><td>#F0FDFA</td><td>Teal text on tint</td><td>5.3:1 ✓</td></tr>
+<tr><td style="background:#F59E0B"></td><td>Amber</td><td>Secondary</td><td>Accent, rating stars, badges</td><td>#F59E0B</td><td>Ink text on amber</td><td>6.8:1 ✓</td></tr>
+<tr><td style="background:#FEF3C7"></td><td>Amber tint</td><td>Secondary</td><td>Highlight background</td><td>#FEF3C7</td><td>Ink text on tint</td><td>13.2:1 ✓</td></tr>
+<tr><td style="background:#FFFFFF"></td><td>White</td><td>Background</td><td>Cards, sheets, modals</td><td>#FFFFFF</td><td>Ink text on white</td><td>14.7:1 ✓</td></tr>
+<tr><td style="background:#F8FAFC"></td><td>Surface</td><td>Background</td><td>Page background</td><td>#F8FAFC</td><td>Ink text on surface</td><td>14.0:1 ✓</td></tr>
+<tr><td style="background:#1F2937"></td><td>Ink</td><td>Text</td><td>Main text, headings</td><td>#1F2937</td><td>Text on white</td><td>14.7:1 ✓</td></tr>
+<tr><td style="background:#475569"></td><td>Slate</td><td>Text</td><td>Secondary text, captions</td><td>#475569</td><td>Text on white</td><td>7.6:1 ✓</td></tr>
+<tr><td style="background:#15803D"></td><td>Green</td><td>Semantic</td><td>Success, “Verified”</td><td>#15803D</td><td>White text on green</td><td>5.0:1 ✓</td></tr>
+<tr><td style="background:#B45309"></td><td>Dark amber</td><td>Semantic</td><td>Warning text and icons</td><td>#B45309</td><td>Text on white</td><td>5.0:1 ✓</td></tr>
+<tr><td style="background:#B91C1C"></td><td>Red</td><td>Semantic</td><td>Errors</td><td>#B91C1C</td><td>White text on red</td><td>6.5:1 ✓</td></tr>
+<tr><td style="background:#1D4ED8"></td><td>Blue</td><td>Semantic</td><td>Information</td><td>#1D4ED8</td><td>White text on blue</td><td>6.7:1 ✓</td></tr>
+</tbody></table>
+<p class="note">Amber is used only as a fill or accent with Ink text, never as text on white; warnings use Dark amber for text. All pairs meet the 4.5:1 minimum. Every semantic color is paired with an icon and text, never color alone.</p>
+<p><b>Font:</b> Inter (Regular, Medium, Bold), body 16 px, fallback Noto Sans (covers Kazakh letters).</p>
+
+<h2>13&nbsp; Work plan and responsibilities <span class="new">UPDATED</span></h2>
+<p>Both members work on every stage. The lead owns the result; the other member contributes and reviews it.</p>
+<table>
+<thead><tr><th style="width:8%">Week</th><th style="width:30%">Stage</th><th style="width:31%">Seifulla Nurali (A)</th><th>Sagidulla Nurbakyt (B)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1. Project brief / TS</td><td>Lead: problem, goals, requirements</td><td>Co-author: visual direction, competitors</td></tr>
+<tr><td>2–3</td><td>User research + 2. JTBD analysis</td><td>Lead: survey (50+), 6 interviews, job stories</td><td>Joins 3 interviews, maps emotional and social jobs</td></tr>
+<tr><td>4</td><td>3. User flows for each role, sitemap, wireframes</td><td>Lead: Guest and Client flows</td><td>Lead: Specialist and Admin flows; wireframes</td></tr>
+<tr><td>5</td><td>Usability test 1 and fixes</td><td>Runs test sessions</td><td>Applies fixes to wireframes</td></tr>
+<tr><td>5–6</td><td>4. UI kit / design system</td><td>Accessibility check, content and labels</td><td>Lead: variables, styles, 30+ components with variants</td></tr>
+<tr><td>6–7</td><td>5. High-fidelity screens (all roles)</td><td>Admin screens, empty and error states</td><td>Lead: client and specialist screens</td></tr>
+<tr><td>7</td><td>6. Prototype with Figma Variables</td><td>Defines logic and test scenarios</td><td>Lead: builds variables and interactions</td></tr>
+<tr><td>7</td><td>Usability test 2, accessibility check</td><td>Lead</td><td>Applies fixes</td></tr>
+<tr><td>7–8</td><td>7. Design-to-code (main client path)</td><td>Lead: booking logic, filters, deploy</td><td>Lead: layout, components, responsive styles</td></tr>
+<tr><td>8</td><td>8. Presentation and defense</td><td>Research, JTBD, flows, code demo</td><td>UI kit, screens, Variables demo</td></tr>
+</tbody></table>
+
+<h3>Final deliverables</h3>
+<table>
+<thead><tr><th style="width:5%">#</th><th style="width:36%">Deliverable</th><th>Content</th><th style="width:15%">Format</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Project Brief / Technical Specification</td><td>This document</td><td>PDF</td></tr>
+<tr><td>2</td><td>JTBD analysis</td><td>Target users, needs, functional / emotional / social jobs, 5+ job stories</td><td>PDF / Figma</td></tr>
+<tr><td>3</td><td>User flows</td><td>One flow each for Guest, Client, Specialist, Administrator, with decisions and error states</td><td>Figma (FigJam)</td></tr>
+<tr><td>4</td><td>UI kit / design system</td><td>Colors, type, spacing, grid, radius, shadows, 30+ components with states</td><td>Figma</td></tr>
+<tr><td>5</td><td>High-fidelity UI design</td><td>25+ mobile screens, key desktop screens, admin panel</td><td>Figma</td></tr>
+<tr><td>6</td><td>Interactive prototype with Variables</td><td>Full booking scenario (see below)</td><td>Figma</td></tr>
+<tr><td>7</td><td>Design-to-code implementation</td><td>Main client path: Home → Search + filters → Profile → Booking → Confirmation, responsive</td><td>Repository + live link</td></tr>
+<tr><td>8</td><td>Final presentation</td><td>Process, results, live demos</td><td>PPTX / PDF</td></tr>
+</tbody></table>
+<p class="note">All Figma work is kept in one file with pages: Research · JTBD · User flows · UI kit · Screens · Prototype. The instructor gets view access.</p>
+
+<h3>Planned Figma Variables for the prototype</h3>
+<table class="avoid">
+<thead><tr><th style="width:24%">Variable</th><th style="width:12%">Type</th><th>What it controls</th></tr></thead>
+<tbody>
+<tr><td><code>isLoggedIn</code></td><td>Boolean</td><td>Guest tapping “Book” goes to sign-in if false, straight to booking if true</td></tr>
+<tr><td><code>userRole</code></td><td>String</td><td>Shows client or specialist navigation</td></tr>
+<tr><td><code>selectedCategory</code></td><td>String</td><td>Category title and results shown on the Search screen</td></tr>
+<tr><td><code>maxPrice</code>, <code>minRating</code></td><td>Number</td><td>Filter values; result cards hide when they don't match</td></tr>
+<tr><td><code>selectedSlot</code></td><td>String</td><td>Highlights the chosen slot; “Confirm” is disabled until a slot is chosen</td></tr>
+<tr><td><code>totalPrice</code></td><td>Number</td><td>Total shown on the confirmation screen</td></tr>
+<tr><td><code>favoritesCount</code></td><td>Number</td><td>Heart icon state and the badge in navigation</td></tr>
+<tr><td><code>showCancelModal</code></td><td>Boolean</td><td>Cancel-booking dialog visibility</td></tr>
+<tr><td><code>language</code></td><td>Mode (KK / RU / EN)</td><td>Switches all interface text</td></tr>
+</tbody></table>
+
+<h2>14&nbsp; Resources and acknowledgements <span class="new">NEW</span></h2>
+<ul>
+<li>Competitor and moodboard screenshots (Profi.ru, YouDo, OLX.kz, TaskRabbit, Airbnb, Kaspi.kz, Wolt, Booksy, Material Design 3) are used for research only; all LocalPro screens are our own design.</li>
+<li>Font: Inter (SIL Open Font License); fallback Noto Sans.</li>
+<li>AI tools: Claude (Anthropic) helped edit and restructure this brief. All decisions, research and designs are the team's own, and both members can explain them.</li>
+</ul>
+
+<h2 class="pb" style="margin-top:0">Appendix A — Competitor screenshots</h2>
+<p>Appendices are not counted in the page limit.</p>
+<div class="grid3 grid2" style="margin-top:10px">
+<div class="shot"><img src="imgs/p6_0.png" style="height:300px"><b>Profi.ru</b><br>Short questionnaire; verified pros<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p6_2.png" style="height:300px"><b>YouDo</b><br>Safety message; task posting<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p6_3.png" style="height:300px"><b>OLX.kz</b><br>Local listings feel; free-text ads<br><span class="d">Screenshot: 8 November 2026</span></div>
+<div class="shot"><img src="imgs/p6_1.png" style="height:300px"><b>TaskRabbit</b><br>Slot picker; price on card<br><span class="d">Screenshot: 8 November 2026</span></div>
+</div>
+
+</body>
+</html>
